@@ -595,6 +595,7 @@ ADMIN_PASSWORD=${ADMIN_PASSWORD}
 PORT=${PORT}
 DOMAIN=${DOMAIN}
 COSY_CORS_ALLOWED_ORIGINS=${COSY_CORS_ORIGIN}
+COSY_SECURITY_COOKIE_SECURE=${ENABLE_TLS}
 COSY_CUSTOM_METRICS_BASE_URL=${custom_metrics_base_url}
 VOLUME_DIRECTORY=${volume_dir}
 
@@ -975,6 +976,7 @@ apply_k8s_backend() {
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|INFLUXDB_ORG_PLACEHOLDER|${INFLUXDB_ORG}|g" {} \;
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|INFLUXDB_BUCKET_PLACEHOLDER|${INFLUXDB_BUCKET}|g" {} \;
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|COSY_CORS_ORIGIN_PLACEHOLDER|${COSY_CORS_ORIGIN}|g" {} \;
+    find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|COOKIE_SECURE_PLACEHOLDER|${ENABLE_TLS}|g" {} \;
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|FOOTER_FULL_NAME_PLACEHOLDER|${FOOTER_FULL_NAME}|g" {} \;
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|FOOTER_EMAIL_PLACEHOLDER|${FOOTER_EMAIL}|g" {} \;
     find "$manifest_dir" -name "*.yaml" -type f -exec sed -i "s|FOOTER_PHONE_PLACEHOLDER|${FOOTER_PHONE}|g" {} \;
