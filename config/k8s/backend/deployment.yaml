@@ -81,6 +81,8 @@ spec:
               value: "false"
             - name: COSY_CORS_ALLOWED_ORIGINS
               value: "COSY_CORS_ORIGIN_PLACEHOLDER"
+            - name: COSY_SECURITY_COOKIE_SECURE
+              value: "COOKIE_SECURE_PLACEHOLDER"
             - name: COSY_FOOTER_FULL_NAME
               value: "FOOTER_FULL_NAME_PLACEHOLDER"
             - name: COSY_FOOTER_EMAIL
